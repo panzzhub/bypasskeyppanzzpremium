@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PANZZ PREMIUM</title>
+    <style>
+        /* Reset Dasar */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        /* Background Utama dengan Gradient Animasi */
+        body {
+            background: linear-gradient(-45deg, #1a1a1a, #2d2d2d, #383838, #1f1f1f);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+            overflow: hidden;
+            position: relative;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Efek Partikel */
+        .particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 0;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            animation: floatUp linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh) scale(0);
+                opacity: 0;
+            }
+            50% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-10vh) scale(1);
+                opacity: 0;
+            }
+        }
+
+        /* Lingkaran Aura di Belakang */
+        .aura {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.4;
+            animation: pulseAura 4s ease-in-out infinite;
+        }
+
+        .aura1 {
+            width: 300px;
+            height: 300px;
+            background: #4a4a4a;
+            top: -50px;
+            left: -50px;
+        }
+
+        .aura2 {
+            width: 400px;
+            height: 400px;
+            background: #666;
+            bottom: -100px;
+            right: -100px;
+            animation-delay: 2s;
+        }
+
+        @keyframes pulseAura {
+            0%, 100% { transform: scale(1); opacity: 0.3; }
+            50% { transform: scale(1.2); opacity: 0.5; }
+        }
+
+        /* Container Utama */
+        .container {
+            position: relative;
+            z-index: 10;
+            background: rgba(30, 30, 30, 0.85);
+            backdrop-filter: blur(20px);
+            padding: 40px 30px;
+            border-radius: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+            text-align: center;
+            width: 90%;
+            max-width: 420px;
+            transform: translateY(20px);
+            opacity: 0;
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        /* Header Title dengan Efek */
+        .header {
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            margin-bottom: 8px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-weight: 800;
+            background: linear-gradient(to right, #fff, #bbb, #fff);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shineText 3s linear infinite;
+        }
+
+        @keyframes shineText {
+            0% { background-position: 0% center; }
+            100% { background-position: 200% center; }
+        }
+
+        p.subtitle {
+            font-size: 0.85rem;
+            color: #888;
+            letter-spacing: 1px;
+        }
+
+        /* Garis Pemisah Dekoratif */
+        .divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+
+        .divider-line {
+            width: 30px;
+            height: 2px;
+            background: linear-gradient(to right, transparent, #666, transparent);
+        }
+
+        .divider-dot {
+            width: 6px;
+            height: 6px;
+            background: #aaa;
+            border-radius: 50%;
+            animation: blink 1.5s ease-in-out infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 0.3; transform: scale(0.8); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+
+        /* Wrapper Tombol */
+        .link-container {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        /* Desain Tombol Premium */
+        .btn {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 18px 25px;
+            background: linear-gradient(145deg, #333, #252525);
+            color: #fff;
+            text-decoration: none;
+            border-radius: 15px;
+            font-weight: 600;
+            font-size: 1rem;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+            box-shadow: 6px 6px 12px #151515, -6px -6px 12px #3d3d3d;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            overflow: hidden;
+        }
+
+        /* Efek kilau pada tombol */
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+            transition: 0.5s;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        /* Efek Hover */
+        .btn:hover {
+            transform: translateY(-4px) scale(1.02);
+            background: linear-gradient(145deg, #3d3d3d, #2d2d2d);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5),
+                        0 0 20px rgba(255, 255, 255, 0.05);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .btn:active {
+            transform: translateY(0) scale(0.98);
+            box-shadow: inset 4px 4px 8px #151515, inset -4px -4px 8px #3d3d3d;
+        }
+
+        /* Ikon Kiri */
+        .btn-icon {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+        }
+
+        /* Teks Utama Tombol */
+        .btn-text {
+            flex: 1;
+            text-align: left;
+            margin-left: 15px;
+        }
+
+        .btn-subtext {
+            font-size: 0.7rem;
+            color: #666;
+            margin-top: 3px;
+        }
+
+        /* Ikon Panah Kanan */
+        .btn-arrow {
+            font-size: 1.2rem;
+            color: #888;
+            transition: 0.3s;
+        }
+
+        .btn:hover .btn-arrow {
+            transform: translateX(5px);
+            color: #fff;
+        }
+
+        /* Animasi Masuk Tombol */
+        .btn:nth-child(1) { animation: slideIn 0.5s ease forwards 0.6s; opacity: 0; }
+        .btn:nth-child(2) { animation: slideIn 0.5s ease forwards 0.8s; opacity: 0; }
+        .btn:nth-child(3) { animation: slideIn 0.5s ease forwards 1s; opacity: 0; }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes fadeInUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Footer Credits */
+        .footer {
+            margin-top: 25px;
+            font-size: 0.7rem;
+            color: #555;
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Elemen Partikel Animasi -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Lingkaran Aura -->
+    <div class="aura aura1"></div>
+    <div class="aura aura2"></div>
+
+    <div class="container">
+        <div class="header">
+            <h1>PANZZ PREMIUM</h1>
+            <p class="subtitle">Select your destination</p>
+        </div>
+
+        <div class="divider">
+            <div class="divider-line"></div>
+            <div class="divider-dot"></div>
+            <div class="divider-line"></div>
+        </div>
+
+        <div class="link-container">
+            <!-- Link Pertama: Delta APK -->
+            <a href="https://delta.filenetwork.vip/android.html" target="_blank" class="btn">
+                <div class="btn-icon">📱</div>
+                <div class="btn-text">
+                    <div>Delta APK</div>
+                    <div class="btn-subtext">File Network</div>
+                </div>
+                <div class="btn-arrow">→</div>
+            </a>
+
+            <!-- Link Kedua: Bypass Key -->
+            <a href="https://izen.lol/" target="_blank" class="btn">
+                <div class="btn-icon">🔑</div>
+                <div class="btn-text">
+                    <div>Bypass Key</div>
+                    <div class="btn-subtext">Izen LOL</div>
+                </div>
+                <div class="btn-arrow">→</div>
+            </a>
+
+            <!-- Link Ketiga: PS Blox Furits -->
+            <a href="https://www.roblox.com/share?code=34f4805d1fa63f4fa080e629b827a624&type=Server" target="_blank" class="btn">
+                <div class="btn-icon">🐲</div>
+                <div class="btn-text">
+                    <div>PS BLOX FURITS</div>
+                    <div class="btn-subtext">Roblox Server</div>
+                </div>
+                <div class="btn-arrow">→</div>
+            </a>
+        </div>
+
+        <div class="footer">
+            PANZZ © 2026
+        </div>
+    </div>
+
+    <script>
+        // Membuat Partikel Secara Dinamis
+        document.addEventListener('DOMContentLoaded', function() {
+            const particlesContainer = document.getElementById('particles');
+            const particleCount = 30;
+
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                
+                // Random position dan animasi
+                const randomX = Math.random() * 100;
+                const randomDelay = Math.random() * 10;
+                const randomDuration = 10 + Math.random() * 10;
+                const randomSize = 2 + Math.random() * 4;
+                
+                particle.style.left = randomX + '%';
+                particle.style.animationDelay = randomDelay + 's';
+                particle.style.animationDuration = randomDuration + 's';
+                particle.style.width = randomSize + 'px';
+                particle.style.height = randomSize + 'px';
+                
+                particlesContainer.appendChild(particle);
+            }
+        });
+    </script>
+
+</body>
+</html>
